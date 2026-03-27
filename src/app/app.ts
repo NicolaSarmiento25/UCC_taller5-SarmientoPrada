@@ -1,12 +1,38 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [ReactiveFormsModule],
+  templateUrl: './app.html'
 })
-export class App {
- nombreProyecto = signal('UCC_taller5-SarmientoPrada');
+export class AppComponent {
+
+  form: FormGroup;
+
+  constructor(private fb: FormBuilder, private http: HttpClient) {
+    this.form = this.fb.group({
+      nombres: ['', Validators.required],
+      fecha_nacimiento: ['', Validators.required],
+      genero: ['', Validators.required],
+      fecha_visita: ['', Validators.required],
+      nombre_medico: ['', Validators.required],
+      genero_medicamentos: ['', Validators.required]
+    });
+  }
+
+  guardar() {
+    if (this.form.invalid) return;
+
+    this.http.post('http://localhost/Guardar.php', this.form.value)
+      .subscribe({
+        next: res => {
+          console.log('Guardado correctamente', res);
+          this.form.reset();
+        },
+        error: err => console.error(err)
+      });
+  }
 }

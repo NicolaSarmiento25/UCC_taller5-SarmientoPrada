@@ -1,5 +1,31 @@
+<div class="container">
 
-<h1>{{ nombreProyecto() }}</h1>
+  <form [formGroup]="form" (ngSubmit)="guardar()">
 
+    <h1>Formulario de Registro</h1>
 
-<router-outlet />
+    <input class="form-control mb-2" placeholder="Nombres" formControlName="nombres">
+    <input type="date" class="form-control mb-2" formControlName="fecha_nacimiento">
+
+    <select class="form-control mb-2" formControlName="genero">
+      <option value="">Seleccione</option>
+      <option value="M">Masculino</option>
+      <option value="F">Femenino</option>
+    </select>
+
+    <h2>Visita</h2>
+
+    <input type="date" class="form-control mb-2" formControlName="fecha_visita">
+    <input class="form-control mb-2" placeholder="Médico" formControlName="nombre_medico">
+
+    <select class="form-control mb-2" formControlName="genero_medicamentos">
+      <option value="">Seleccione</option>
+      <option value="Si">Si</option>
+      <option value="No">No</option>
+    </select>
+
+    <button class="btn btn-primary w-100">Guardar</button>
+
+  </form>
+
+</div>
