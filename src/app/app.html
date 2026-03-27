@@ -1,31 +1,58 @@
-<div class="container">
+<div class="container mt-5">
 
-  <form [formGroup]="form" (ngSubmit)="guardar()">
+  <div class="card shadow p-4">
 
-    <h1>Formulario de Registro</h1>
+    <h2 class="text-center mb-4">Formulario de Registro</h2>
 
-    <input class="form-control mb-2" placeholder="Nombres" formControlName="nombres">
-    <input type="date" class="form-control mb-2" formControlName="fecha_nacimiento">
+    <form [formGroup]="form" (ngSubmit)="guardar()">
 
-    <select class="form-control mb-2" formControlName="genero">
-      <option value="">Seleccione</option>
-      <option value="M">Masculino</option>
-      <option value="F">Femenino</option>
-    </select>
+      <div class="mb-3">
+        <label class="form-label">Nombres</label>
+        <input class="form-control" formControlName="nombres">
+      </div>
 
-    <h2>Visita</h2>
+      <div class="mb-3">
+        <label class="form-label">Fecha de nacimiento</label>
+        <input type="date" class="form-control" formControlName="fecha_nacimiento">
+      </div>
 
-    <input type="date" class="form-control mb-2" formControlName="fecha_visita">
-    <input class="form-control mb-2" placeholder="Médico" formControlName="nombre_medico">
+      <div class="mb-3">
+        <label class="form-label">Género</label>
+        <select class="form-select" formControlName="genero">
+          <option value="">Seleccione</option>
+          <option value="M">Masculino</option>
+          <option value="F">Femenino</option>
+          <option value="O">Otro</option>
+        </select>
+      </div>
 
-    <select class="form-control mb-2" formControlName="genero_medicamentos">
-      <option value="">Seleccione</option>
-      <option value="Si">Si</option>
-      <option value="No">No</option>
-    </select>
+      <hr>
 
-    <button class="btn btn-primary w-100">Guardar</button>
+      <h4 class="mb-3">Datos de la Visita</h4>
 
-  </form>
+      <div class="mb-3">
+        <label class="form-label">Fecha de visita</label>
+        <input type="date" class="form-control" formControlName="fecha_visita">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Nombre del médico</label>
+        <input class="form-control" formControlName="nombre_medico">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">¿Generó medicamento?</label>
+        <select class="form-select" formControlName="genero_medicamentos">
+          <option value="">Seleccione</option>
+          <option value="Si">Sí</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary w-100">Guardar</button>
+
+    </form>
+
+  </div>
 
 </div>

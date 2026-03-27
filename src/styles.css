@@ -1,1 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 500px;
+}
+
+.card {
+  border-radius: 15px;
+  background: white;
+}
+
+h2 {
+  font-weight: bold;
+}
+
+h4 {
+  color: #555;
+}
+
+button {
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 8px;
+}

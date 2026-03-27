@@ -26,7 +26,7 @@ export class AppComponent {
   guardar() {
     if (this.form.invalid) return;
 
-    this.http.post('http://localhost/Guardar.php', this.form.value)
+    return this.http.post('http://localhost:8012/Taller2/Guardar.php', this.form.value)
       .subscribe({
         next: res => {
           console.log('Guardado correctamente', res);
